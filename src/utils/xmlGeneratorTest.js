@@ -73,6 +73,10 @@ export const getParams = async (id) => {
     `SELECT dDenSuc FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
   );
 
+  const cdcFactu = await getDataString(
+    `SELECT Id FROM tmpFactuDE_A WHERE tipo = 1 AND idMov = ${id}`
+  )
+
   const actividadesEconomicas = actividadesEconomicasCodeResult.map(
     (item, index) => {
       return {
@@ -111,6 +115,7 @@ export const getParams = async (id) => {
         denominacion: denominacionResult[0]?.dDenSuc || null,
       },
     ],
+    cdc: cdcFactu[0]?.Id || null 
   };
 };
 

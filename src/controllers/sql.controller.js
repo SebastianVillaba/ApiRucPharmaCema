@@ -4,19 +4,41 @@ import xmlsign from 'facturacionelectronicapy-xmlsign';
 import qrgen from 'facturacionelectronicapy-qrgen';
 import xml2js from 'xml2js';
 import setApi from 'facturacionelectronicapy-setapi'
+import fs from 'fs'
 
 // IMPORT DE FUNCIONES
 import { getParamData, getParams } from "../utils/xmlGeneratorTest.js";
 import { getParamsRemision, getDataRemision } from "../utils/xmlGeneratorRemision.js";
 import { getDataCredito, getParamsCredito } from '../utils/xmlGeneratorNotaCredito.js';
+import { normalizeXML } from '../helpers/xmlHelpers.js';
+import { getDataString } from '../../sqlProcedures/sqlRequests.js';
 
 // VARIABLE
 import { configuracionGlobal } from "../../config/configRoute.js";
-import { getDataString } from '../../sqlProcedures/sqlRequests.js';
+
+const cambiador = async (xml, idMov) => {
+  const cdc = await getDataString(`SELECT Id FROM tmpFactuDE_A WHERE tipo = 1 AND idMov = ${idMov}`)
+  const cdcTrue = cdc[0]?.Id || null
+  
+  const parser = new xml2js.Parser({
+    explicitArray: false,
+    ignoreAttrs: false,
+  });
+
+  let xmlObj = await parser.parseStringPromise(xml);
+  xmlObj.rDE.DE['$'].Id = cdcTrue
+  
+  const builder = new xml2js.Builder();
+  const newXml = builder.buildObject(xmlObj);
+  const normalizedXml = normalizeXML(newXml);
+  return normalizedXml
+}
 
 const getQRFacturaControler = async (req, res) => {
   try {
     const { id } = req.params;
+    //const rutaXML = 'c:/ApiRuc/' PARA SERVER
+    // const rutaXML = 'c:/Fuentes/VisualCode/ApiRucTrue/xml.txt'
     // Aqui se desestructura data del body del request
     //const { data } = req.body;
     
@@ -50,8 +72,17 @@ const getQRFacturaControler = async (req, res) => {
     if (parametros && data) {
       // Crea el XML
       const xml = await xmlgen.default.generateXMLDE(parametros, data);
+      const newXml = await cambiador(xml, idMov)
+      
+      // fs.writeFile(rutaXML, newXml, (err) => {
+      //   if (err) {
+      //     console.log('Error al escribir en el archivo: ', err);
+      //     return;
+      //   };
+      //   console.log('Archivo escrito correctamente!');
+      // });
       //Aqui se firma el XML
-      const xmlFirmado = await xmlsign.default.signXML(xml, configuracionGlobal.firma, configuracionGlobal.claveFirma)
+      const xmlFirmado = await xmlsign.default.signXML(newXml, configuracionGlobal.firma, configuracionGlobal.claveFirma)
       .catch(err => console.error("Error al firmar XML:", err));
 
       //Aqui se genera el QR
