@@ -33,7 +33,7 @@ const parseConfig = (data) => {
 
 export const getInformacion = () => {
   try {
-      const configData = readFile("C:/ApiRuc/AGComercialAcces.txt" );
+      const configData = readFile("C:/FacturaElectronica/configFactura_globalFarma.txt" );
       if (!configData) {
         throw new Error("No se pudo leer el archivo de configuración.");
       }
@@ -57,7 +57,6 @@ export const getInformacion = () => {
       //console.log(servidor, nombreDB, usuario, claveBd, puerto, firma, claveFirma)
 
       //console.log(`Respuesta: ` + servidor);
-
 
       // Aquí puedes continuar con el procesamiento o devolver los valores
       return {  

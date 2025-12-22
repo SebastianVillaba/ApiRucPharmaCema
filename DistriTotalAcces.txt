@@ -1,0 +1,7 @@
+<servidor>192.168.100.22</servidor>
+<nombreDB>distritotal</nombreDB>
+<usuario>sa</usuario>
+<puerto>1433</puerto>
+<claveBd>Sqldistritotal12345</claveBd>
+<nombreFirma>c:/FacturaElectronica/JUAN_MANUEL_SIMON_ALVISO_VIT_S_A.p12</nombreFirma>
+<claveFirma>Global132</claveFirma>

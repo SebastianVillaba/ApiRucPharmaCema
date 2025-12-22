@@ -1,81 +1,77 @@
-import { getDataById, getDataString, getDataBoolean } from "../../sqlProcedures/sqlRequests.js";
+import { getDataById, getDataString, getDataBoolean, getDataFecha } from "../../sqlProcedures/sqlRequests.js";
 import xmlgen from 'facturacionelectronicapy-xmlgen';
 import xmlsign from 'facturacionelectronicapy-xmlsign';
 import qrgen from 'facturacionelectronicapy-qrgen';
-import xml2js, { parseString } from 'xml2js';
-import setApi from 'facturacionelectronicapy-setapi'
+import xml2js from 'xml2js';
 
 import { configuracionGlobal } from "../../config/configRoute.js";
-
-console.log(configuracionGlobal)
 
 export const getParams = async (id) => {
   // Ejecuta cada consulta y guarda el resultado
   const rucResult = await getDataString(
     `SELECT rtrim(dRucEm) + '-' + ltrim(dDVEmi) as ruc FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
+  const razonSocialResult = await getDataString(
+    `select dNomEmi from tmpFactuDE_D2 where idMov = ${id}`
+  )
   const nombreFantasiaResult = await getDataString(
-    `SELECT dNomFanEmi FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dNomFanEmi FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const actividadesEconomicasCodeResult = await getDataString(
-    `SELECT cActEco from tmpFactuDE_D21 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT cActEco from tmpFactuDE_D21 WHERE idMov = ${id}`
   );
   const actividadesEconomicasDescripcionResult = await getDataString(
-    `SELECT dDEsACtEco from tmpFactuDE_D21 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dDEsACtEco from tmpFactuDE_D21 WHERE idMov = ${id}`
   );
   const timbradoNumeroResult = await getDataString(
-    `SELECT dRucEm FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dNumTim FROM tmpFactuDE_C WHERE idMov = ${id}`
   );
   const timbradoFechaResult = await getDataString(
-    `SELECT dFeIniT FROM tmpFactuDE_C WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dFeIniT FROM tmpFactuDE_C WHERE idMov = ${id}`
   );
   const tipoContribuyenteResult = await getDataString(
-    `SELECT iTipCont FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT iTipCont FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const tipoRegimenResult = await getDataString(
-    `SELECT cTipReg FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT cTipReg FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const codigoResult = await getDataString(
-    `SELECT dEst FROM tmpFactuDE_C WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dEst FROM tmpFactuDE_C WHERE idMov = ${id}`
   );
   const direccionResult = await getDataString(
-    `SELECT dDirEmi FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dDirEmi FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const numeroCasaResult = await getDataString(
-    `SELECT dNumCas FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dNumCas FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const departamentoResult = await getDataString(
-    `SELECT cDepEmi FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT cDepEmi FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   // Aquí se corrigió el await
   const departamentoDescripcionResult = await getDataString(
-    `SELECT dDesDepEmi FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dDesDepEmi FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const distritoResult = await getDataString(
-    `SELECT cDisEmi FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT cDisEmi FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const distritoDescripcionResult = await getDataString(
-    `SELECT dDesDisEmi FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dDesDisEmi FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const ciudadResult = await getDataString(
-    `SELECT cCiuEmi FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT cCiuEmi FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const ciudadDescripcionResult = await getDataString(
-    `SELECT dDesCiuEmi FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dDesCiuEmi FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const telefonoResult = await getDataString(
-    `SELECT dTelEmi FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dTelEmi FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const emailResult = await getDataString(
-    `SELECT dEmailE FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dEmailE FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
   const denominacionResult = await getDataString(
-    `SELECT dDenSuc FROM tmpFactuDE_D2 WHERE tipo = 1 and idMov = ${id}`
+    `SELECT dDenSuc FROM tmpFactuDE_D2 WHERE idMov = ${id}`
   );
-
-  const cdcFactu = await getDataString(
-    `SELECT Id FROM tmpFactuDE_A WHERE tipo = 1 AND idMov = ${id}`
-  )
 
   const actividadesEconomicas = actividadesEconomicasCodeResult.map(
     (item, index) => {
@@ -91,10 +87,10 @@ export const getParams = async (id) => {
   return {
     version: 150,
     ruc: rucResult[0]?.ruc || null,
-    razonSocial: "DE generado en ambiente de prueba - sin valor comercial ni fiscal",
+    razonSocial: razonSocialResult[0]?.dNomEmi || null,
     nombreFantasia: nombreFantasiaResult[0]?.dNomFanEmi || null,
     actividadesEconomicas,
-    timbradoNumero: timbradoNumeroResult[0]?.dRucEm || null,
+    timbradoNumero: timbradoNumeroResult[0]?.dNumTim || null,
     timbradoFecha: timbradoFechaResult[0]?.dFeIniT || null,
     tipoContribuyente: tipoContribuyenteResult[0]?.iTipCont || null,
     tipoRegimen: tipoRegimenResult[0]?.cTipReg || null,
@@ -115,49 +111,49 @@ export const getParams = async (id) => {
         denominacion: denominacionResult[0]?.dDenSuc || null,
       },
     ],
-    cdc: cdcFactu[0]?.Id || null 
   };
 };
 
-export const getParamData = async (variable) => {
+export const getParamData = async (id) => {
+  // Ejecuta cada consulta y guarda el resultado
   const tipoDocumentoData = await getDataString(
-    `SELECT iTiDE FROM tmpFactuDE_C WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iTiDE FROM tmpFactuDE_C WHERE idMov = ${id}`
   );
   const establecimientoData = await getDataString(
-    `SELECT dEst from tmpFactuDE_C WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dEst from tmpFactuDE_C WHERE idMov = ${id}`
   );
   const codigoSeguridadAleatorioData = await getDataString(
-    `SELECT dCodSeg from tmpFactuDE_B WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dCodSeg from tmpFactuDE_B WHERE idMov = ${id}`
   );
   const puntoData = await getDataString(
-    `SELECT dPunExp FROM tmpFactuDE_C WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dPunExp FROM tmpFactuDE_C WHERE idMov = ${id}`
   );
   const numeroData = await getDataString(
-    `SELECT dNumDoc FROM tmpFactuDE_C WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dNumDoc FROM tmpFactuDE_C WHERE idMov = ${id}`
   );
   const fechaData = await getDataString(
-    `SELECT dFeEmiDE FROM tmpFactuDE_D WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dFeEmiDE FROM tmpFactuDE_D WHERE idMov = ${id}`
   );
   const tipoEmisionData = await getDataString(
-    `SELECT iTipEmi FROM tmpFactuDE_B WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iTipEmi FROM tmpFactuDE_B WHERE idMov = ${id}`
   );
   const tipoTransaccionData = await getDataString(
-    `SELECT iTipTra FROM tmpFactuDE_D1 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iTipTra FROM tmpFactuDE_D1 WHERE idMov = ${id}`
   );
   const tipoImpuestoData = await getDataString(
-    `SELECT iTImp FROM tmpFactuDE_D1 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iTImp FROM tmpFactuDE_D1 WHERE idMov = ${id}`
   );
   const monedaData = await getDataString(
-    `SELECT cMoneOpe FROM tmpFactuDE_D1 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT cMoneOpe FROM tmpFactuDE_D1 WHERE idMov = ${id}`
   );
   const condicionAnticipoData = await getDataString(
-    `SELECT iCondAnt FROM tmpFactuDE_D1 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iCondAnt FROM tmpFactuDE_D1 WHERE idMov = ${id}`
   );
   const condicionTipoCambioData = await getDataString(
-    `SELECT dCondTiCam FROM tmpFactuDE_D1 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dCondTiCam FROM tmpFactuDE_D1 WHERE idMov = ${id}`
   );
   const cambioData = await getDataString(
-    `SELECT dTiCam FROM tmpFactuDE_D1 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dTiCam FROM tmpFactuDE_D1 WHERE idMov = ${id}`
   );
   // datos del cliente, verificar con true o false
   const contribuyenteData = await getDataBoolean(
@@ -165,161 +161,156 @@ export const getParamData = async (variable) => {
               when iNatRec = 1 then 1
               else 0
             end) as resultadoFinal
-     FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+     FROM tmpFactuDE_D3 WHERE   idMov = ${id}`
   )
   const rucData = await getDataString(
-    `SELECT rtrim(dRucRec) + '-' + ltrim(dDVRec) as rucCliente FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT rtrim(dRucRec) + '-' + ltrim(dDVRec) as rucCliente FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   );
   const razonSocialData = await getDataString(
-    `SELECT dNomRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dNomRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   );
   const nombreFantasiaData = await getDataString(
-    `SELECT dNomFanRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dNomFanRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   );
   const tipoOperacionData = await getDataString(
-    `SELECT iTiOpe FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iTiOpe FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   );
   const direccionData = await getDataString(
-    `SELECT dDirRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dDirRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   );
   const numeroCasaData = await getDataString(
-    `SELECT dNumCasRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dNumCasRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   );
   const departamentoData = await getDataString(
-    `SELECT cDepRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT cDepRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   const departamentoDescripcionData = await getDataString(
-    `SELECT dDesDepRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dDesDepRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   const distritoData = await getDataString(
-    `SELECT cDisRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT cDisRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   const distritoDescripcionData = await getDataString(
-    `SELECT dDesDisRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dDesDisRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   const ciudadData = await  getDataString(
-    `SELECT cCiuRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT cCiuRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   const ciudadDescripcionData = await getDataString(
-    `SELECT dDesCiuRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dDesCiuRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   const paisData = await getDataString(
-    `SELECT cPaisRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT cPaisRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   const paisDescripcionData = await getDataString(
-    `SELECT dDesPaisRe FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dDesPaisRe FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   const tipoContribuyenteData = await getDataString(
-    `SELECT iTiContRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iTiContRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   )
   const documentoTipoData = await getDataString(
-    `SELECT iTipIDRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
-  );
+    `SELECT iTipIDRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
+  ); 
   const documentoNumeroData = await getDataString(
-    `SELECT dNumIDRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
-  );
+    `SELECT dNumIDRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
+  ); 
   const telefonoData = await getDataString(
-    `SELECT dTelRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dTelRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   const celularData = await getDataString(
-    `SELECT dCelRec FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dCelRec FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   const emailData = await getDataString(
-    `SELECT rtrim(dEmailRec) FROM  tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT rtrim(dEmailRec) FROM  tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   const codigoData = await getDataString(
-    `SELECT dCodCliente FROM tmpFactuDE_D3 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dCodCliente FROM tmpFactuDE_D3 WHERE idMov = ${id}`
   ); 
   // tipo de operacion 
   const presenciaData = await getDataString(
-    `SELECT iIndPres FROM tmpFactuDE_E WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iIndPres FROM tmpFactuDE_E WHERE idMov = ${id}`
   ); 
   const fechaEnvioData = await getDataString(
-    `SELECT dFecEmNR FROM tmpFactuDE_E WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dFecEmNR FROM tmpFactuDE_E WHERE idMov = ${id}`
   ); 
   // condicion y tipo de pago (contado o credito)
   const tipoData = await getDataString(
-    `SELECT iTiPago FROM tmpFactuDE_E71 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iTiPago FROM tmpFactuDE_E71 WHERE idMov = ${id}`
   );
   //al contado
   const montoData = await getDataString(
-    `SELECT dMonTiPag FROM tmpFactuDE_E71 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dMonTiPag FROM tmpFactuDE_E71 WHERE idMov = ${id}`
   );
   const nombreMonedaData = await getDataString(
-    `SELECT cMoneTiPag FROM tmpFactuDE_E71 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT cMoneTiPag FROM tmpFactuDE_E71 WHERE idMov = ${id}`
   );
   const cambioMonedaData = await getDataString(
-    `SELECT dTiCamTiPag FROM tmpFactuDE_E71 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dTiCamTiPag FROM tmpFactuDE_E71 WHERE idMov = ${id}`
   );
   //por tarjeta
   const nombreTarjetaData = await getDataString(
-    `SELECT dDesDenTarj FROM tmpFactuDE_E711 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dDesDenTarj FROM tmpFactuDE_E711 WHERE idMov = ${id}`
   );
   const titularTarjetaData = await getDataString(
-    `SELECT dNomTit FROM tmpFactuDE_E711 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dNomTit FROM tmpFactuDE_E711 WHERE idMov = ${id}`
   );
   const rucTarjetaData = await getDataString(
-    `SELECT dRUCProTar FROM tmpFactuDE_E711 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dRUCProTar FROM tmpFactuDE_E711 WHERE idMov = ${id}`
   );
   const razonSocialTarjetaData = await getDataString(
-    `SELECT dRSProTar FROM tmpFactuDE_E711 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dRSProTar FROM tmpFactuDE_E711 WHERE idMov = ${id}`
   );
   const medioPagoTarjetaData = await getDataString(
-    `SELECT iForProPa FROM tmpFactuDE_E711 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iForProPa FROM tmpFactuDE_E711 WHERE idMov = ${id}`
   );
   const codigoAutorizacionTarjetaData = await getDataString(
-    `SELECT dCodAuOpe FROM tmpFactuDE_E711 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dCodAuOpe FROM tmpFactuDE_E711 WHERE idMov = ${id}`
   );
   //cheque
   const nroChequeData = await getDataString(
-    `SELECT dNumCheq FROM tmpFactuDE_E712 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dNumCheq FROM tmpFactuDE_E712 WHERE idMov = ${id}`
   );
   const bancoChequeData = await getDataString(
-    `SELECT dBcoEmi FROM tmpFactuDE_E712 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dBcoEmi FROM tmpFactuDE_E712 WHERE idMov = ${id}`
   );
   //credito
   const tipoCondicionData = await getDataString(
-    `SELECT iCondOpe FROM tmpFactuDE_E7 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iCondOpe FROM tmpFactuDE_E7 WHERE idMov = ${id}`
   )
   // para hacer el switch
   const tipoPagoCreditoData = await getDataString(
-    `SELECT iTiPago FROM tmpFactuDE_E71 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iTiPago FROM tmpFactuDE_E71 WHERE idMov = ${id}`
   )
   const tipoCreditoData = await getDataString(
-    `SELECT iCondCred FROM tmpFactuDE_E72 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iCondCred FROM tmpFactuDE_E72 WHERE idMov = ${id}`
   );
   const plazoCreditoData = await getDataString(
-    `SELECT dPlazoCre FROM tmpFactuDE_E72 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dPlazoCre FROM tmpFactuDE_E72 WHERE idMov = ${id}`
   );
   //detalles - items
   const codigoItemData = await getDataString(
-    `SELECT dCodInt FROM tmpFactuDE_E8 WHERE tipo = 1 and idMov = ${variable}`
-  )
+    `SELECT dCodInt FROM tmpFactuDE_E8 WHERE idMov = ${id}`
+  );
   const descripcionItemData = await getDataString(
-    `SELECT dDesProSer FROM tmpFactuDE_E8 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dDesProSer FROM tmpFactuDE_E8 WHERE idMov = ${id}`
   );
   const unidadMedidaItemData = await getDataString(
-    `SELECT cUniMed FROM tmpFactuDE_E8 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT cUniMed FROM tmpFactuDE_E8 WHERE idMov = ${id}`
   );
   const cantidadItemData = await getDataString(
-    `SELECT dCantProSer FROM tmpFactuDE_E8 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dCantProSer FROM tmpFactuDE_E8 WHERE idMov = ${id}`
   );
   const precioUnitarioItemData = await getDataString(
-    `SELECT dPUniProSer FROM tmpFactuDE_E81 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dPUniProSer FROM tmpFactuDE_E81 WHERE idMov = ${id}`
   );
   const ivaTipoItemData = await getDataString(
-    `SELECT iAfecIVA FROM tmpFactuDE_E82 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT iAfecIVA FROM tmpFactuDE_E82 WHERE idMov = ${id}`
   );
   const ivaBaseItemData = await getDataString(
-    `SELECT dPropIVA FROM tmpFactuDE_E82 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dPropIVA FROM tmpFactuDE_E82 WHERE idMov = ${id}`
   );
   const ivaItemData = await getDataString(
-    `SELECT dTasaIVA FROM tmpFactuDE_E82 WHERE tipo = 1 and idMov = ${variable}`
-  );
-
-  // INFO EXTRA ULTIMA ACUTALIZACION SIFEN
-  const obligacionesData = await getDataString(
-    `SELECT cOblAfe, dDesOblAfe FROM tmpFactuDE_D11 WHERE tipo = 1 and idMov = ${variable}`
+    `SELECT dTasaIVA FROM tmpFactuDE_E82 WHERE idMov = ${id}`
   );
 
   const respuesta = await contribuyenteData.resultadoFinal;
@@ -410,135 +401,5 @@ export const getParamData = async (variable) => {
           };
       },
     ),
-    extraInfo: {
-      obligaciones: obligacionesData.map(item => ({
-        cOblAfe: item.cOblAfe,
-        dDesOblAfe: item.dDesOblAfe
-      }))
-    }
-}}
-
-const generadorDeXML = async (id) => {
-  const parametros = await getParams(id);
-  const data = await getParamData(id);
-
-  if (parametros && data) {
-    // Generar XML inicial
-    const xml = await xmlgen.default.generateXMLDE(parametros, data);
-
-    const xmlFirmado = await xmlsign.default.signXML(
-      xml, 
-      '/home/sebastian/FacturaElectronica/PEDRO_SEMENIUK_FEDORICHEN_VIT_S_A.p12', 
-      'seagro454'
-    ).catch(err => console.error("Error al firmar XML:", err));
-    // Generar QR
-    // En tu función generadorDeXML, después de generar el QR:
-    const QrFinal = await qrgen.default.generateQR(xmlFirmado, configuracionGlobal.idCSC, configuracionGlobal.CSC, configuracionGlobal.env).catch(err => console.log("Error al genera.r el QR: ", err));
-    // Parsear XML para modificar
-    const parser = new xml2js.Parser({
-      explicitArray: false,
-      ignoreAttrs: false,
-    });
-    
-    /* const injectXml = {
-      soap
-    } */
-
-    // Convertir a objeto JS
-    let xmlObj = await parser.parseStringPromise(QrFinal);
-    
-    return console.log(xmlObj)
-    
-    const gOpeCom = xmlObj.rDE.DE.gDatGralOpe.gOpeCom;
-
-    // Mapear las obligaciones
-    if(data.extraInfo.obligaciones && data.extraInfo.obligaciones.length > 0) {  // Aqui pregunto si hay resultado en las obligaciones
-      gOpeCom.gOblAfe = data.extraInfo.obligaciones.map(obligacion => ({
-        cOblAfe: obligacion.cOblAfe,
-        dDesOblAfe: obligacion.dDesOblAfe
-      }));
-    }
-
-    // Modifica el builder para incluir los namespaces necesarios
-    const builder = new xml2js.Builder({
-      xmldec: { version: '1.0', encoding: 'UTF-8' },
-      renderOpts: { pretty: true, indent: '  ' },
-      explicitRoot: false,
-      xmlns: { 
-        '': 'http://ekuatia.set.gov.py/sifen/xsd',
-        'xsi': 'http://www.w3.org/2001/XMLSchema-instance'
-      },
-      attrkey: '$'
-    });
-
-    // Agrega schemaLocation
-    xmlObj.rDE.$ = {
-      'xsi:schemaLocation': 'http://ekuatia.set.gov.py/sifen/xsd siRecepDE_v150.xsd'
-    };
-    // Convertir nuevamente a XML
-    const xmlModificado = builder.buildObject(xmlObj);
-    //console.log(xmlModificado);
-
   }
-}
-
-const firmadorDeXML = async (id) => {
-  const parametros = await getParams(id);
-  const data = await getParamData(id);
-
-  if (parametros && data) {
-    // Esperamos que generateXMLDE resuelva y retorne el XML como cadena
-    const xml = await xmlgen.default.generateXMLDE(parametros, data);
-    // Ahora llamamos a signXML pasando el XML ya resuelto
-    const xmlFirmado = await xmlsign.default.signXML(xml, '/home/sebastian/FacturaElectronica/PEDRO_SEMENIUK_FEDORICHEN_VIT_S_A.p12', 'seagro454')
-      .catch(err => console.error("Error al firmar XML:", err));
-
-    const QrFinal = await qrgen.default.generateQR(xmlFirmado)//.then(xml => console.log("XML con QR", xml));
-    console.log(QrFinal)
-    const parser = new xml2js.Parser({
-      explicitArray: false,
-      tagNameProcessors: [xml2js.processors.stripPrefix],
-    });
-
-    parser.parseString(QrFinal, (err, result) => {
-      if (err) {
-        console.error("Error al parsear el XML:", err);
-        return;
-      }
-      // La estructura resultante se ajusta a los nombres de nodos sin prefijo
-      // Accedemos al nodo gCamFuFD y luego a dCarQR
-      const qrString = result.rDE.gCamFuFD.dCarQR;
-       //console.log("QR extraído:", qrString);
-      // Aquí ya puedes trabajar con la cadena del QR (qrString)
-    });    
-
-  } 
-
 };
-
-const enviarSifen = async (id) => {
-  const idRandom = Math.floor(Math.random() * 10000);
-  const xmlFirmado = await generadorDeXML(id) //.then(data => console.log(data))  // PARA MIRAR MI XML FORMADO
-  const env = 'test';
-
-  setApi.default
-    .recibe(idRandom, xmlFirmado, env, '/home/sebastian/FacturaElectronica/PEDRO_SEMENIUK_FEDORICHEN_VIT_S_A.p12', 'seagro454')
-    .then(xml => {
-      console.log("Respuesta SIFEN completa:", JSON.stringify(xml, null, 2)); // Para ver la estructura completa
-
-      // Acceder a gResProc
-      const gResProc = xml['ns2:rRetEnviDe']['ns2:rProtDe']['ns2:gResProc'];
-      console.log("gResProc:", gResProc);
-
-      // Si necesitas acceder a propiedades dentro de gResProc
-      if (gResProc) {
-        // Por ejemplo si es un objeto:
-        console.log("Detalle de gResProc:", gResProc['ns2:dCodRes']);
-        // O si es un array:
-        console.log("Primer elemento:", gResProc[0]);
-      }
-    });
-};
-
-
-//enviarSifen(772);

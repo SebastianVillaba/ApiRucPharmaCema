@@ -6,7 +6,7 @@ import sqlRoute from './src/routes/sql.route.js'
 
 dotenv.config();
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3005;
 
 // Para que mi api pueda utilizar json en mis bodys
 app.use(bodyParser.json());
@@ -17,6 +17,6 @@ app.use("/api/sifen", sifenRoute);
 app.use('/api/sql', sqlRoute)
 
 // Iniciar servidor
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Servidor corriendo en el puerto ${PORT}`);
 });
