@@ -15,7 +15,7 @@ const askRuc = async (req, res) => {
     }
 
     // Ruta absoluta del certificado
-    const certPath = "c:/FacturaElectronica/JUAN_MANUEL_SIMON_ALVISO_VIT_S_A.p12";
+    const certPath = "c:/FacturaElectronica/COMPUTERS SERVICES SRL.pfx";
     if (!fs.existsSync(certPath)) {
       return res.status(500).json({ error: "Certificado no encontrado" });
     }

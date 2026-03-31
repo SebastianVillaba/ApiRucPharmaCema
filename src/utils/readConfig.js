@@ -33,7 +33,7 @@ const parseConfig = (data) => {
 
 export const getInformacion = () => {
   try {
-      const configData = readFile("C:/FacturaElectronica/configFactura_globalFarma.txt" );
+      const configData = readFile("C:/FacturaElectronica/configFactura_ComputerServices.txt" );
       if (!configData) {
         throw new Error("No se pudo leer el archivo de configuración.");
       }

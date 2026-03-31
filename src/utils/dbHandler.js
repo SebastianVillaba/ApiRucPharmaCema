@@ -2,7 +2,6 @@
 import sql from "mssql";
 import dotenv from "dotenv";
 import fs from "fs";
-import { getInformacion } from "./readConfig.js";
 import { configuracionGlobal } from "../../config/configRoute.js";
 
 dotenv.config();

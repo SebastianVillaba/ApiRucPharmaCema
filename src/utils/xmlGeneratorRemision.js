@@ -14,65 +14,65 @@ import { configuracionGlobal } from '../../config/configRoute.js';
 export const getParamsRemision = async (id) => {
   // Ejecuta cada consulta y guarda el resultado
   const rucResult = await getDataString(
-    `SELECT rtrim(dRucEm) + '-' + ltrim(dDVEmi) as ruc FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT rtrim(dRucEm) + '-' + ltrim(dDVEmi) as ruc FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const nombreFantasiaResult = await getDataString(
-    `SELECT dNomFanEmi FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNomFanEmi FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const actividadesEconomicasCodeResult = await getDataString(
-    `SELECT cActEco from tmpFactuDE_D21 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cActEco from tmpFactuDE_D21 WHERE idMov = ${id} and tipo=7`
   );
   const actividadesEconomicasDescripcionResult = await getDataString(
-    `SELECT dDEsACtEco from tmpFactuDE_D21 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDEsACtEco from tmpFactuDE_D21 WHERE idMov = ${id} and tipo=7`
   );
   const timbradoNumeroResult = await getDataString(
-    `SELECT dRucEm FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dRucEm FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const timbradoFechaResult = await getDataString(
-    `SELECT dFeIniT FROM tmpFactuDE_C WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dFeIniT FROM tmpFactuDE_C WHERE idMov = ${id} and tipo=7`
   );
   const tipoContribuyenteResult = await getDataString(
-    `SELECT iTipCont FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iTipCont FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const tipoRegimenResult = await getDataString(
-    `SELECT cTipReg FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cTipReg FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const codigoResult = await getDataString(
-    `SELECT dEst FROM tmpFactuDE_C WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dEst FROM tmpFactuDE_C WHERE idMov = ${id} and tipo=7`
   );
   const direccionResult = await getDataString(
-    `SELECT dDirEmi FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDirEmi FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const numeroCasaResult = await getDataString(
-    `SELECT dNumCas FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNumCas FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const departamentoResult = await getDataString(
-    `SELECT cDepEmi FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cDepEmi FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   // Aquí se corrigió el await
   const departamentoDescripcionResult = await getDataString(
-    `SELECT dDesDepEmi FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesDepEmi FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const distritoResult = await getDataString(
-    `SELECT cDisEmi FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cDisEmi FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const distritoDescripcionResult = await getDataString(
-    `SELECT dDesDisEmi FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesDisEmi FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const ciudadResult = await getDataString(
-    `SELECT cCiuEmi FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cCiuEmi FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const ciudadDescripcionResult = await getDataString(
-    `SELECT dDesCiuEmi FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesCiuEmi FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const telefonoResult = await getDataString(
-    `SELECT dTelEmi FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dTelEmi FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const emailResult = await getDataString(
-    `SELECT dEmailE FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dEmailE FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
   const denominacionResult = await getDataString(
-    `SELECT dDenSuc FROM tmpFactuDE_D2 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDenSuc FROM tmpFactuDE_D2 WHERE idMov = ${id} and tipo=7`
   );
 
   const actividadesEconomicas = actividadesEconomicasCodeResult.map(
@@ -121,43 +121,43 @@ export const getParamsRemision = async (id) => {
 export const getDataRemision = async (id) => {
   // Ejecuta cada consulta y guarda el resultado
   const tipoDocumentoData = await getDataString(
-    `SELECT iTiDE FROM tmpFactuDE_C WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iTiDE FROM tmpFactuDE_C WHERE idMov = ${id} and tipo=7`
   );
   const establecimientoData = await getDataString(
-    `SELECT dEst from tmpFactuDE_C WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dEst from tmpFactuDE_C WHERE idMov = ${id} and tipo=7`
   );
   const codigoSeguridadAleatorioData = await getDataString(
-    `SELECT dCodSeg from tmpFactuDE_B WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dCodSeg from tmpFactuDE_B WHERE idMov = ${id} and tipo=7`
   );
   const puntoData = await getDataString(
-    `SELECT dPunExp FROM tmpFactuDE_C WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dPunExp FROM tmpFactuDE_C WHERE idMov = ${id} and tipo=7`
   );
   const numeroData = await getDataString(
-    `SELECT dNumDoc FROM tmpFactuDE_C WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNumDoc FROM tmpFactuDE_C WHERE idMov = ${id} and tipo=7`
   );
   const fechaData = await getDataString(
-    `SELECT dFeEmiDE FROM tmpFactuDE_D WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dFeEmiDE FROM tmpFactuDE_D WHERE idMov = ${id} and tipo=7`
   );
   const tipoEmisionData = await getDataString(
-    `SELECT iTipEmi FROM tmpFactuDE_B WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iTipEmi FROM tmpFactuDE_B WHERE idMov = ${id} and tipo=7`
   );
   const tipoTransaccionData = await getDataString(
-    `SELECT iTipTra FROM tmpFactuDE_D1 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iTipTra FROM tmpFactuDE_D1 WHERE idMov = ${id} and tipo=7`
   );
   const tipoImpuestoData = await getDataString(
-    `SELECT iTImp FROM tmpFactuDE_D1 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iTImp FROM tmpFactuDE_D1 WHERE idMov = ${id} and tipo=7`
   );
   const monedaData = await getDataString(
-    `SELECT cMoneOpe FROM tmpFactuDE_D1 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cMoneOpe FROM tmpFactuDE_D1 WHERE idMov = ${id} and tipo=7`
   );
   const condicionAnticipoData = await getDataString(
-    `SELECT iCondAnt FROM tmpFactuDE_D1 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iCondAnt FROM tmpFactuDE_D1 WHERE idMov = ${id} and tipo=7`
   );
   const condicionTipoCambioData = await getDataString(
-    `SELECT dCondTiCam FROM tmpFactuDE_D1 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dCondTiCam FROM tmpFactuDE_D1 WHERE idMov = ${id} and tipo=7`
   );
   const cambioData = await getDataString(
-    `SELECT dTiCam FROM tmpFactuDE_D1 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dTiCam FROM tmpFactuDE_D1 WHERE idMov = ${id} and tipo=7`
   );
   // datos del cliente, verificar con true o false
   const contribuyenteData = await getDataBoolean(
@@ -165,218 +165,218 @@ export const getDataRemision = async (id) => {
               when iNatRec = 1 then 1
               else 0
             end) as resultadoFinal
-     FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+     FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   )
   const rucData = await getDataString(
-    `SELECT rtrim(dRucRec) + '-' + ltrim(dDVRec) as rucCliente FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT rtrim(dRucRec) + '-' + ltrim(dDVRec) as rucCliente FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   );
   const razonSocialData = await getDataString(
-    `SELECT dNomRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNomRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   );
   const nombreFantasiaData = await getDataString(
-    `SELECT dNomFanRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNomFanRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   );
   const tipoOperacionData = await getDataString(
-    `SELECT iTiOpe FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iTiOpe FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   );
   const direccionData = await getDataString(
-    `SELECT dDirRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDirRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   );
   const numeroCasaData = await getDataString(
-    `SELECT dNumCasRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNumCasRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   );
   const departamentoData = await getDataString(
-    `SELECT cDepRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cDepRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const departamentoDescripcionData = await getDataString(
-    `SELECT dDesDepRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesDepRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const distritoData = await getDataString(
-    `SELECT cDisRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cDisRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const distritoDescripcionData = await getDataString(
-    `SELECT dDesDisRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesDisRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const ciudadData = await  getDataString(
-    `SELECT cCiuRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cCiuRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const ciudadDescripcionData = await getDataString(
-    `SELECT dDesCiuRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesCiuRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const paisData = await getDataString(
-    `SELECT cPaisRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cPaisRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const paisDescripcionData = await getDataString(
-    `SELECT dDesPaisRe FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesPaisRe FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const tipoContribuyenteData = await getDataString(
-    `SELECT iTiContRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iTiContRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   )
   const documentoTipoData = await getDataString(
-    `SELECT iTipIDRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iTipIDRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const documentoNumeroData = await getDataString(
-    `SELECT dNumIDRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNumIDRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const telefonoData = await getDataString(
-    `SELECT dTelRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dTelRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const celularData = await getDataString(
-    `SELECT dCelRec FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dCelRec FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const emailData = await getDataString(
-    `SELECT rtrim(dEmailRec) FROM  tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT rtrim(dEmailRec) FROM  tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   const codigoData = await getDataString(
-    `SELECT dCodCliente FROM tmpFactuDE_D3 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dCodCliente FROM tmpFactuDE_D3 WHERE idMov = ${id} and tipo=7`
   ); 
   // DATOS REMISION
   const motivoData = await getDataString(
-    `SELECT iMotEmiNR FROM tmpFactuDE_E6 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iMotEmiNR FROM tmpFactuDE_E6 WHERE idMov = ${id} and tipo=7`
   )
   const tipoResponsableData = await getDataString(
-    `SELECT iRespEmiNR FROM tmpFactuDE_E6 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iRespEmiNR FROM tmpFactuDE_E6 WHERE idMov = ${id} and tipo=7`
   )
   const kilometrosData = await getDataString(
-    `SELECT dKmR FROM tmpFactuDE_E6 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dKmR FROM tmpFactuDE_E6 WHERE idMov = ${id} and tipo=7`
   )
   const fechaFacturaData = await getDataString(
-    `SELECT dFecEm FROM tmpFactuDE_E6 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dFecEm FROM tmpFactuDE_E6 WHERE idMov = ${id} and tipo=7`
   )
   //detalles - items
   const codigoItemData = await getDataString(
-    `SELECT dCodInt FROM tmpFactuDE_E8 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dCodInt FROM tmpFactuDE_E8 WHERE idMov = ${id} and tipo=7`
   );
   const descripcionItemData = await getDataString(
-    `SELECT dDesProSer FROM tmpFactuDE_E8 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesProSer FROM tmpFactuDE_E8 WHERE idMov = ${id} and tipo=7`
   );
   const unidadMedidaItemData = await getDataString(
-    `SELECT cUniMed FROM tmpFactuDE_E8 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cUniMed FROM tmpFactuDE_E8 WHERE idMov = ${id} and tipo=7`
   );
   const cantidadItemData = await getDataString(
-    `SELECT dCantProSer FROM tmpFactuDE_E8 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dCantProSer FROM tmpFactuDE_E8 WHERE idMov = ${id} and tipo=7`
   );
   const precioUnitarioItemData = await getDataString(
-    `SELECT dPUniProSer FROM tmpFactuDE_E81 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dPUniProSer FROM tmpFactuDE_E81 WHERE idMov = ${id} and tipo=7`
   );
   const ivaTipoItemData = await getDataString(
-    `SELECT iAfecIVA FROM tmpFactuDE_E82 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iAfecIVA FROM tmpFactuDE_E82 WHERE idMov = ${id} and tipo=7`
   );
   const ivaBaseItemData = await getDataString(
-    `SELECT dPropIVA FROM tmpFactuDE_E82 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dPropIVA FROM tmpFactuDE_E82 WHERE idMov = ${id} and tipo=7`
   );
   const ivaItemData = await getDataString(
-    `SELECT dTasaIVA FROM tmpFactuDE_E82 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dTasaIVA FROM tmpFactuDE_E82 WHERE idMov = ${id} and tipo=7`
   );
   // detalle transporte
   const tipoTransporteData = await getDataString(
-    `SELECT iTipTrans FROM tmpFactuDE_E10 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iTipTrans FROM tmpFactuDE_E10 WHERE idMov = ${id} and tipo=7`
   );
   const modalidadTranporteData = await getDataString(
-    `SELECT iModTrans FROM tmpFactuDE_E10 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iModTrans FROM tmpFactuDE_E10 WHERE idMov = ${id} and tipo=7`
   );
   const tipoResponsableTranspeData = await getDataString(
-    `SELECT iRespFlete FROM tmpFactuDE_E10 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iRespFlete FROM tmpFactuDE_E10 WHERE idMov = ${id} and tipo=7`
   );
   const inicioEstimadoTransladoData = await getDataString(
-    `SELECT dIniTras FROM tmpFactuDE_E10 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dIniTras FROM tmpFactuDE_E10 WHERE idMov = ${id} and tipo=7`
   );
   const finEstimadoTransladoData = await getDataString(
-    `SELECT dFinTras FROM tmpFactuDE_E10 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dFinTras FROM tmpFactuDE_E10 WHERE idMov = ${id} and tipo=7`
   );
   const paisDestinoData = await getDataString(
-    `SELECT cPaisDest FROM tmpFactuDE_E10 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cPaisDest FROM tmpFactuDE_E10 WHERE idMov = ${id} and tipo=7`
   );
   const paisDestinoNombre  = await getDataString(
-    `SELECT dDesPaisDest FROM tmpFactuDE_E10 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesPaisDest FROM tmpFactuDE_E10 WHERE idMov = ${id} and tipo=7`
   );
   // datos de la salida
   const direccionSalidaData = await getDataString(
-    `SELECT dDirLocSal FROM tmpFactuDE_E101 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDirLocSal FROM tmpFactuDE_E101 WHERE idMov = ${id} and tipo=7`
   );
   const numeroCasaSalidaData = await getDataString(
-    `SELECT dNumCasSal FROM tmpFactuDE_E101 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNumCasSal FROM tmpFactuDE_E101 WHERE idMov = ${id} and tipo=7`
   );
   const complementoDireccion1SalidaData = await getDataString(
-    `SELECT dComp1Sal FROM tmpFactuDE_E101 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dComp1Sal FROM tmpFactuDE_E101 WHERE idMov = ${id} and tipo=7`
   );
   const complementoDireccion2SalidaData = await getDataString(
-    `SELECT dComp2Sal FROM tmpFactuDE_E101 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dComp2Sal FROM tmpFactuDE_E101 WHERE idMov = ${id} and tipo=7`
   );
   const departamentoSalidaData = await getDataString(
-    `SELECT cDepSal FROM tmpFactuDE_E101 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cDepSal FROM tmpFactuDE_E101 WHERE idMov = ${id} and tipo=7`
   );
   const departamentoDescripcionSalidaData = await getDataString(
-    `SELECT dDesDepSal FROM tmpFactuDE_E101 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesDepSal FROM tmpFactuDE_E101 WHERE idMov = ${id} and tipo=7`
   );
   const distritoSalidaData = await getDataString(
-    `SELECT cDisSal FROM tmpFactuDE_E101 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cDisSal FROM tmpFactuDE_E101 WHERE idMov = ${id} and tipo=7`
   );
   const distritoDescripcionSalidaData = await getDataString(
-    `SELECT dDesDisSal FROM tmpFactuDE_E101 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesDisSal FROM tmpFactuDE_E101 WHERE idMov = ${id} and tipo=7`
   );
   const ciudadSalidaData = await getDataString(
-    `SELECT cCiuSal FROM tmpFactuDE_E101 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cCiuSal FROM tmpFactuDE_E101 WHERE idMov = ${id} and tipo=7`
   );
   const ciudadDescripcionSalidaData = await getDataString(
-    `SELECT dDesCiuSal FROM tmpFactuDE_E101 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesCiuSal FROM tmpFactuDE_E101 WHERE idMov = ${id} and tipo=7`
   );
   // datos de la Entrega
   const direccionEntregaData = await getDataString(
-    `SELECT dDirLocEnt FROM tmpFactuDE_E102 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDirLocEnt FROM tmpFactuDE_E102 WHERE idMov = ${id} and tipo=7`
   );
   const numeroCasaEntregaData = await getDataString(
-    `SELECT dNumCasEnt FROM tmpFactuDE_E102 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNumCasEnt FROM tmpFactuDE_E102 WHERE idMov = ${id} and tipo=7`
   );
   const complementoDireccion1EntregaData = await getDataString(
-    `SELECT dComp1Ent FROM tmpFactuDE_E102 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dComp1Ent FROM tmpFactuDE_E102 WHERE idMov = ${id} and tipo=7`
   );
   const complementoDireccion2EntregaData = await getDataString(
-    `SELECT dComp2Ent FROM tmpFactuDE_E102 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dComp2Ent FROM tmpFactuDE_E102 WHERE idMov = ${id} and tipo=7`
   );
   const departamentoEntregaData = await getDataString(
-    `SELECT cDepEnt FROM tmpFactuDE_E102 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cDepEnt FROM tmpFactuDE_E102 WHERE idMov = ${id} and tipo=7`
   );
   const departamentoDescripcionEntregaData = await getDataString(
-    `SELECT dDesDepEnt FROM tmpFactuDE_E102 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesDepEnt FROM tmpFactuDE_E102 WHERE idMov = ${id} and tipo=7`
   );
   const distritoEntregaData = await getDataString(
-    `SELECT cDisEnt FROM tmpFactuDE_E102 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cDisEnt FROM tmpFactuDE_E102 WHERE idMov = ${id} and tipo=7`
   );
   const distritoDescripcionEntregaData = await getDataString(
-    `SELECT dDesDisEnt FROM tmpFactuDE_E102 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesDisEnt FROM tmpFactuDE_E102 WHERE idMov = ${id} and tipo=7`
   );
   const ciudadEntregaData = await getDataString(
-    `SELECT cCiuEnt FROM tmpFactuDE_E102 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT cCiuEnt FROM tmpFactuDE_E102 WHERE idMov = ${id} and tipo=7`
   );
   const ciudadDescripcionEntregaData = await getDataString(
-    `SELECT dDesCiuEnt FROM tmpFactuDE_E102 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDesCiuEnt FROM tmpFactuDE_E102 WHERE idMov = ${id} and tipo=7`
   );
   const telefonoContactoEntregaData = await getDataString(
-    `SELECT dTelEnt FROM tmpFactuDE_E102 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dTelEnt FROM tmpFactuDE_E102 WHERE idMov = ${id} and tipo=7`
   );
 
   // datos del vehiculo
   const tipoVehiculoData = await getDataString(
-    `SELECT dTiVehTras FROM tmpFactuDE_E103 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dTiVehTras FROM tmpFactuDE_E103 WHERE idMov = ${id} and tipo=7`
   );
   const marcaVehiculoData = await getDataString(
-    `SELECT dMarVeh FROM tmpFactuDE_E103 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dMarVeh FROM tmpFactuDE_E103 WHERE idMov = ${id} and tipo=7`
   );
   const documentoTipoVehiculoData = await getDataString(
-    `SELECT dTipIdenVeh FROM tmpFactuDE_E103 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dTipIdenVeh FROM tmpFactuDE_E103 WHERE idMov = ${id} and tipo=7`
   );
   const documentoNumeroVehiculoData = await getDataString(
-    `SELECT dNroIDVeh FROM tmpFactuDE_E103 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNroIDVeh FROM tmpFactuDE_E103 WHERE idMov = ${id} and tipo=7`
   );
   const observacionVehiculoData = await getDataString(
-    `SELECT dAdicVeh FROM tmpFactuDE_E103 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dAdicVeh FROM tmpFactuDE_E103 WHERE idMov = ${id} and tipo=7`
   );
   const numeroMatriculaVehiculoData = await getDataString(
-    `SELECT dNroMatVeh FROM tmpFactuDE_E103 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNroMatVeh FROM tmpFactuDE_E103 WHERE idMov = ${id} and tipo=7`
   );
   const numeroVueloVehiculoData = await getDataString(
-    `SELECT dNroVuelo FROM tmpFactuDE_E103 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNroVuelo FROM tmpFactuDE_E103 WHERE idMov = ${id} and tipo=7`
   );
 
   // datos del transportista
@@ -385,30 +385,30 @@ export const getDataRemision = async (id) => {
               when iNatTrans = 1 then 1
               else 0
             end) as resultadoFinal
-     FROM tmpFactuDE_E104 WHERE tipo = 7 and idMov = ${id}`
+     FROM tmpFactuDE_E104 WHERE idMov = ${id} and tipo=7`
   );
   const nombreTransportistaData = await getDataString(
-    `SELECT dNomTrans FROM tmpFactuDE_E104 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNomTrans FROM tmpFactuDE_E104 WHERE idMov = ${id} and tipo=7`
   );
   const rucTransportistaData = await getDataString(
-    `SELECT rtrim(dRucTrans) + '-' + ltrim(dDVTrans) as rucTransportista FROM tmpFactuDE_E104 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT rtrim(dRucTrans) + '-' + ltrim(dDVTrans) as rucTransportista FROM tmpFactuDE_E104 WHERE idMov = ${id} and tipo=7`
   );
   const documentoTipoTransportistaData = await getDataString(
-    `SELECT iTipIDTrans FROM tmpFactuDE_E104 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT iTipIDTrans FROM tmpFactuDE_E104 WHERE idMov = ${id} and tipo=7`
   );
   const documentoNumeroTransportistaData = await getDataString(
-    `SELECT dNumIDTrans  FROM tmpFactuDE_E104 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNumIDTrans  FROM tmpFactuDE_E104 WHERE idMov = ${id} and tipo=7`
   );
 
   // datos del chofer
   const documentoNumeroChofer = await getDataString(
-    `SELECT dNumIDChof FROM tmpFactuDE_E104 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNumIDChof FROM tmpFactuDE_E104 WHERE idMov = ${id} and tipo=7`
   );
   const nombreChoferData = await getDataString(
-    `SELECT dNomChof FROM tmpFactuDE_E104 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dNomChof FROM tmpFactuDE_E104 WHERE idMov = ${id} and tipo=7`
   );
   const direccionChoferData = await getDataString(
-    `SELECT dDirChof FROM tmpFactuDE_E104 WHERE tipo = 7 and idMov = ${id}`
+    `SELECT dDirChof FROM tmpFactuDE_E104 WHERE idMov = ${id} and tipo=7`
   );
 
   // Construcción del objeto final (constructor de remisión)
